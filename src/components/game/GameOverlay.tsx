@@ -19,7 +19,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ status, score, onStart
   }
 
   const messages = {
-    idle: { title: "Stickman Skater", subtitle: "Press Space or Click to Start" },
+    idle: { title: "Skateboard Extreme", subtitle: "Press Space or Click to Start" },
     dead: { title: "Game Over", subtitle: `You made ${score} jumps.` },
     won: { title: "You Reached the Goal!", subtitle: `Final Score: ${score} jumps.` },
   };

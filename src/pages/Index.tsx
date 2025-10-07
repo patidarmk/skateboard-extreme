@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Player } from '@/components/Player';
-import { Level } from '@/components/Level';
-import { GameOverlay } from '@/components/GameOverlay';
+import { Player } from '../components/game/Player';
+import { Level } from '../components/game/Level';
+import { GameOverlay } from '../components/game/GameOverlay';
 import { generateTerrain, generateSpikes, getTerrainHeightAndAngle } from '@/lib/gameUtils';
 import type { TerrainPoint, Spike } from '@/lib/gameUtils';
 import { MadeWithApplaa } from '@/components/made-with-applaa';
@@ -16,7 +16,7 @@ const KICKFLIP_DURATION = 30; // frames
 
 type GameStatus = 'idle' | 'playing' | 'dead' | 'won';
 
-const Index = () a=> {
+const Index = () => {
   const [status, setStatus] = useState<GameStatus>('idle');
   const [terrain, setTerrain] = useState<TerrainPoint[]>([]);
   const [spikes, setSpikes] = useState<Spike[]>([]);

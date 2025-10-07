@@ -26,6 +26,7 @@ const Index = () => {
   const playerYVelocity = useRef(0);
   const playerRotation = useRef(0);
   const isJumping = useRef(false);
+  const doubleJumpUsed = useRef(false);
   const boardRotation = useRef(0);
   const kickflipTimer = useRef(0);
 
@@ -44,6 +45,7 @@ const Index = () => {
     playerYVelocity.current = 0;
     playerRotation.current = 0;
     isJumping.current = false;
+    doubleJumpUsed.current = false;
     boardRotation.current = 0;
     kickflipTimer.current = 0;
     scrollX.current = 0;
@@ -83,6 +85,7 @@ const Index = () => {
       playerRotation.current = (angle * 180) / Math.PI;
       if (isJumping.current) {
         isJumping.current = false;
+        doubleJumpUsed.current = false;
       }
     }
 
@@ -127,11 +130,21 @@ const Index = () => {
   }, [status, gameLoop]);
 
   const handleJump = useCallback(() => {
-    if (status === 'playing' && !isJumping.current) {
-      playerYVelocity.current = JUMP_STRENGTH;
-      isJumping.current = true;
-      kickflipTimer.current = KICKFLIP_DURATION;
-      score.current += 1;
+    if (status === 'playing') {
+      // First jump from ground
+      if (!isJumping.current) {
+        playerYVelocity.current = JUMP_STRENGTH;
+        isJumping.current = true;
+        kickflipTimer.current = KICKFLIP_DURATION;
+        score.current += 1;
+      } 
+      // Double jump in air
+      else if (!doubleJumpUsed.current) {
+        playerYVelocity.current = JUMP_STRENGTH;
+        doubleJumpUsed.current = true;
+        kickflipTimer.current = KICKFLIP_DURATION;
+        score.current += 1;
+      }
     } else if (status === 'idle' || status === 'dead' || status === 'won') {
       startGame();
     }
@@ -158,7 +171,7 @@ const Index = () => {
           <Player
             y={playerY.current}
             rotation={playerRotation.current}
-            isJumping={isJumping.current}
+            isJumping={isJumping.current || doubleJumpUsed.current}
             boardRotation={boardRotation.current}
           />
         </svg>
